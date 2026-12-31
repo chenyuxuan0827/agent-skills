@@ -65,7 +65,8 @@ Exploded Z offsets by group: `[0,58,117,129,192,230]`. Open view skips groups >1
 `firmware/main/ui.c` + `font6x8.c` compiled with `src/screen.c`:
 
 ```sh
-F=../../../firmware/main
+# Run from hardware/RevB/enclosure. Set F to the DeskRelay firmware/main directory.
+F=/path/to/DeskRelay/firmware/main
 gcc -I "$F" src/screen.c "$F/ui.c" "$F/font6x8.c" -o screen
 ./screen > lcd.ppm   # P6 320x240
 ```
