@@ -1,58 +1,55 @@
-# CAD Product Renders
+# Hermes Skills
 
-An open agent skill for turning **verified CAD assemblies** into presentation-quality product renders with **CadQuery** and **Blender Cycles**.
+A public collection of reusable agent skills by Yuxuan Chen. Each skill is a self-contained folder under `skills/`, following the [Hermes Agent skills tap layout](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills).
 
-It covers physical materials, studio lighting, orthographic product shots, exploded views, 3D surface legends and device screens driven by real firmware UI code. It does not use an image-generation model or hand-painted mock-ups.
+The repository is both a browsable catalog and an installable skill tap.
 
-## What it produces
+## Available skills
 
-- Hero, top, port-detail, open-case and exploded views from the same assembly
-- Procedural PBR materials, warm/cool area lighting and soft contact shadows
-- Lettering, button glyphs and ruler marks rendered as real 3D geometry
-- Device screen rendered from the firmware's own framebuffer output
-- A repeatable pipeline from STEP → checked meshes → `scene.json` → PNG
+| Skill | What it does |
+|---|---|
+| [cad-product-renders](skills/cad-product-renders/SKILL.md) | Turn verified CAD assemblies into Blender Cycles product shots: procedural materials, studio lighting, 3D labels, firmware-driven screen textures, top/hero/open/exploded views. |
 
-## Repository structure
-
-```text
-SKILL.md                         Main agent instructions and workflow
-references/deskrelay-pipeline.md Worked example with exact parameters
-LICENSE                          MIT
-```
+More skills will be added as reusable workflows are extracted from real projects.
 
 ## Install
 
-Clone this repository as a skill folder inside your agent's skills directory. For a Hermes Agent profile, for example:
+Add this repository as a Hermes skill tap:
 
 ```sh
-mkdir -p ~/.hermes/skills/engineering
-git clone https://github.com/chenyuxuan0827/cad-product-renders.git \
-  ~/.hermes/skills/engineering/cad-product-renders
+hermes skills tap add chenyuxuan0827/hermes-skills
+hermes skills search cad
+hermes skills install chenyuxuan0827/hermes-skills/cad-product-renders
 ```
 
-The skill entry point is `SKILL.md` at the repository root. No build step is needed. Load it when a task asks for product renders, exploded diagrams, CAD visualization, or a faithful device-screen mock-up.
-
-## Requirements
-
-The workflow uses separate Python environments:
+Install a single skill directly without adding the tap:
 
 ```sh
-python3 -m venv cad
-cad/bin/python -m pip install 'cadquery==2.8.0' 'trimesh==5.2.6' pillow
-python3 -m venv ray
-ray/bin/python -m pip install 'bpy==5.3.1' pillow
+hermes skills install chenyuxuan0827/hermes-skills/skills/cad-product-renders
 ```
 
-It was originally developed and verified on Linux with Blender 5.3.1 Cycles, CadQuery 2.8.0 and trimesh 5.2.6. The DejaVu fonts are used for the example labels. Vendor STEP models, generated meshes and fonts are not redistributed here.
+Manual installation: clone the repository into your skills directory and keep the `skills/<name>/SKILL.md` structure, or copy one skill folder into an existing skills tree.
 
-## Provenance
+## Repository layout
 
-This skill distills the rendering workflow used for the [DeskRelay M01 enclosure](https://github.com/chenyuxuan0827/DeskRelay/tree/main/hardware/RevB/enclosure) — a desktop control panel for AI coding agents. The reference file records the full parameter set from that build so the process can be reproduced and adapted.
+```text
+skills/
+  cad-product-renders/
+    SKILL.md
+    references/
+      deskrelay-pipeline.md
+README.md
+LICENSE
+```
 
-## Scope and honesty
+Each future skill goes in its own directory under `skills/` with a `SKILL.md` at its root. Supporting material lives in sibling `references/`, `templates/`, `scripts/`, or `assets/` directories. Directory names become install slugs, so use lowercase hyphens.
 
-The renders show **designed geometry**, not photographs. Exploded offsets are illustrative, some vendor internals are simplified reference envelopes, and CAD/visual checks do not prove physical tolerances or fabrication approval. The skill includes those boundaries as required reporting points.
+## Contributing
 
-## License
+- Add one skill per directory under `skills/`.
+- Keep `SKILL.md` concise; put long examples and code in `references/`, `templates/`, or `scripts/`.
+- Do not commit secrets, credentials, large binaries, vendor CAD models, or fonts you cannot redistribute.
+- Add the skill to the table above in the same change.
+- Run a local skill validation or at least confirm the frontmatter has `name` and `description`, then open a pull request.
 
-MIT — see [LICENSE](LICENSE).
+Unless a skill states otherwise, content in this repository is MIT licensed. See [LICENSE](LICENSE).
