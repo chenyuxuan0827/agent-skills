@@ -2,14 +2,12 @@
 name: cad-product-renders
 description: "Render CAD assemblies as Blender Cycles product shots."
 version: 1.0.0
-author: chenyuxuan, Hermes Agent
+author: Yuxuan Chen
 license: MIT
 platforms: [linux]
 metadata:
-  hermes:
-    tags: [cad, rendering, blender, cycles, product-visualization, enclosure, stl]
-    category: engineering
-    related_skills: [solidcraft-cad]
+  tags: [cad, rendering, blender, cycles, product-visualization, enclosure, stl]
+  category: engineering
 ---
 
 # CAD product renders with CadQuery and Blender Cycles
